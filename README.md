@@ -130,7 +130,7 @@ Codex can also read the marketplace directly (`codex plugin marketplace add gvan
 
 ## Personal setup
 
-[`global/AGENTS.md`](global/AGENTS.md) holds the personal instructions of every harness on this Mac. One command links it, and the `diagrams` skill, where Claude Code, Codex, Delta and Freehand read them:
+[`global/AGENTS.md`](global/AGENTS.md) holds the personal instructions of every harness on this Mac. One command links it, and the `diagrams` skill, where Claude Code, Codex, Delta, Freehand and Antigravity read them:
 
 ```bash
 harness/install.sh -g -a "delta freehand" diagrams

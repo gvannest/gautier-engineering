@@ -24,7 +24,7 @@
 # In a project, both read the skills other agents install in .agents/skills.
 #
 # With -g it also links global/AGENTS.md as the personal instructions of Claude
-# Code, Codex, Delta and Freehand. Links point into this checkout: keep it in
+# Code, Codex, Delta, Freehand and Antigravity. Links point into this checkout: keep it in
 # place, and run this again if it moves.
 #
 # Environment:
@@ -89,7 +89,8 @@ link() {
 link_instructions() {
   local target
   for target in "$HOME/.claude/CLAUDE.md" "${CODEX_HOME:-$HOME/.codex}/AGENTS.md" \
-                "$HOME/.config/delta/AGENTS.md" "${FREEHAND_HOME:-$HOME/.freehand}/AGENTS.md"; do
+                "$HOME/.config/delta/AGENTS.md" "${FREEHAND_HOME:-$HOME/.freehand}/AGENTS.md" \
+                "$HOME/.gemini/AGENTS.md"; do
     link "$ROOT/global/AGENTS.md" "$target"
   done
 }
