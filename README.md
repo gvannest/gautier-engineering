@@ -1,4 +1,4 @@
-# gautier-skills
+# gautier-engineering
 
 My agent skills, published as a Claude Code plugin marketplace. Each skill set is a pack, and each project turns on only the packs it needs. For Codex, OpenCode, Pi, Cursor, Gemini CLI, Delta and Freehand, use the installer described in [Other harnesses](#other-harnesses).
 
@@ -58,17 +58,17 @@ Add to the project's `.claude/settings.json`, keeping only the packs it needs:
 ```json
 {
   "extraKnownMarketplaces": {
-    "gautier-skills": {
-      "source": { "source": "github", "repo": "gvannest/gautier-skills" }
+    "gautier-engineering": {
+      "source": { "source": "github", "repo": "gvannest/gautier-engineering" }
     },
     "skills-curated": {
       "source": { "source": "github", "repo": "trailofbits/skills-curated" }
     }
   },
   "enabledPlugins": {
-    "design@gautier-skills": true,
-    "diagrams@gautier-skills": true,
-    "security@gautier-skills": true
+    "design@gautier-engineering": true,
+    "diagrams@gautier-engineering": true,
+    "security@gautier-engineering": true
   }
 }
 ```
@@ -78,15 +78,15 @@ Claude Code offers to install the packs once you trust the folder. Skills appear
 Or install one by hand:
 
 ```bash
-claude plugin marketplace add gvannest/gautier-skills
-claude plugin install design@gautier-skills --scope project
+claude plugin marketplace add gvannest/gautier-engineering
+claude plugin install design@gautier-engineering --scope project
 ```
 
 ## Updating
 
 Packs don't pin a `version`, so each push to `main` is a new version.
 
-- **Local**: add `"autoUpdate": true` to each marketplace under `extraKnownMarketplaces`, and Claude Code updates packs in the background, applied on `/reload-plugins` or the next session. To update right away: `claude plugin marketplace update gautier-skills`, then `claude plugin update <pack>@gautier-skills --scope <scope>`.
+- **Local**: add `"autoUpdate": true` to each marketplace under `extraKnownMarketplaces`, and Claude Code updates packs in the background, applied on `/reload-plugins` or the next session. To update right away: `claude plugin marketplace update gautier-engineering`, then `claude plugin update <pack>@gautier-engineering --scope <scope>`.
 - **Cloud**: see [cloud/README.md](cloud/README.md#when-a-profile-changes). Environments pick up new commits when their setup reruns.
 
 ## Secrets for MCP packs
@@ -105,9 +105,9 @@ The desktop app doesn't read shell files like `.zshrc`, so put laptop values in 
 [`harness/install.sh`](harness/install.sh) installs packs into Codex, OpenCode, Pi, Cursor, Gemini CLI, Delta and Freehand. It uses the same profile names as cloud ([`cloud/profiles/`](cloud/profiles/)) or single pack names, and works per project by default:
 
 ```bash
-git clone https://github.com/gvannest/gautier-skills.git ~/gautier-skills
+git clone https://github.com/gvannest/gautier-engineering.git ~/gautier-engineering
 cd ~/code/my-app
-~/gautier-skills/harness/install.sh react-nextjs design
+~/gautier-engineering/harness/install.sh react-nextjs design
 ```
 
 Each part of a pack goes where those harnesses read it:
@@ -117,7 +117,7 @@ Each part of a pack goes where those harnesses read it:
 | Skills, own and upstream | [`npx skills`](https://github.com/vercel-labs/skills) | `.agents/skills/` (all of them read it), plus `skills-lock.json` |
 | MCP servers (`context7`, `postgres`, `playwright`) | [`npx add-mcp`](https://github.com/neon-solutions/add-mcp) | `.codex/config.toml`, `opencode.jsonc`, `.pi/mcp.json`, `.cursor/mcp.json`, `.gemini/settings.json` |
 
-Options: `-g` installs for the user instead of the project (skills in `~/.agents/skills`). `-a "codex pi"` limits the agents. `-n` prints the commands without running them. Delta and Freehand get own skills only, and only with `-g`, as links from `~/.agents/skills/` and `~/.freehand/skills/` to this checkout. Codex also reads `~/.agents/skills/`, and so does Claude Code where `~/.claude/skills` links to it, so a skill they already have from a plugin is listed twice there. `GAUTIER_SKILLS_SOURCE=~/gautier-skills` installs own packs from a local checkout, to try unpushed changes.
+Options: `-g` installs for the user instead of the project (skills in `~/.agents/skills`). `-a "codex pi"` limits the agents. `-n` prints the commands without running them. Delta and Freehand get own skills only, and only with `-g`, as links from `~/.agents/skills/` and `~/.freehand/skills/` to this checkout. Codex also reads `~/.agents/skills/`, and so does Claude Code where `~/.claude/skills` links to it, so a skill they already have from a plugin is listed twice there. `GAUTIER_ENGINEERING_SOURCE=~/gautier-engineering` installs own packs from a local checkout, to try unpushed changes.
 
 Bundles are resolved to their upstream repos inside the script, so keep its `install_pack` table in step with `marketplace.json` when you add a pack. Update installed skills with `npx skills update`.
 
@@ -126,7 +126,7 @@ What doesn't carry over from Claude Code:
 - **Secrets in MCP configs**: `add-mcp` can't point these agents at an env var, so `context7` installs anonymous (lower rate limits), and `github` is skipped. Add GitHub's server with each agent's own token setting.
 - **pstack agents**: only pstack's skills install.
 
-Codex can also read the marketplace directly (`codex plugin marketplace add gvannest/gautier-skills`), but it ignores plugin `dependencies`, so bundle packs install empty that way. The installer covers them.
+Codex can also read the marketplace directly (`codex plugin marketplace add gvannest/gautier-engineering`), but it ignores plugin `dependencies`, so bundle packs install empty that way. The installer covers them.
 
 ## Personal setup
 

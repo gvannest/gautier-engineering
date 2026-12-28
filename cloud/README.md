@@ -8,8 +8,8 @@ At claude.ai/code, add or edit an environment, open **Setup script**, and paste 
 
 ```bash
 #!/bin/bash
-git clone --depth 1 https://github.com/gvannest/gautier-skills.git /tmp/gautier-skills || exit 0
-PROFILE=notes bash /tmp/gautier-skills/cloud/setup.sh
+git clone --depth 1 https://github.com/gvannest/gautier-engineering.git /tmp/gautier-engineering || exit 0
+PROFILE=notes bash /tmp/gautier-engineering/cloud/setup.sh
 ```
 
 ## Profiles
@@ -50,7 +50,7 @@ Leave out `github` and `playwright`: cloud sessions have their own GitHub access
 
 ## Check it worked
 
-In a new session in that environment, ask Claude to list its skills. If packs are missing, ask Claude to show `~/.claude/gautier-skills-setup.log`.
+In a new session in that environment, ask Claude to list its skills. If packs are missing, ask Claude to show `~/.claude/gautier-engineering-setup.log`.
 
 ## When a skill or profile changes
 

@@ -1,12 +1,12 @@
 # Plan: per-project skills via plugin marketplace
 
-Goal: one public repo (`Gvanns/gautier-skills`) = Claude Code marketplace. Own skills as packs; third-party skills as thin bundles pointing upstream. Each project enables only its packs. Cloud via setup script. No global skills.
+Goal: one public repo (`Gvanns/gautier-engineering`) = Claude Code marketplace. Own skills as packs; third-party skills as thin bundles pointing upstream. Each project enables only its packs. Cloud via setup script. No global skills.
 
 Facts (docs, 2026-11-12):
 - Repo `.claude/settings.json` `extraKnownMarketplaces` + `enabledPlugins` work locally (after folder trust). NOT installed in cloud sessions.
 - Cloud loads repo `.claude/skills/` + claude.ai-account skills only.
 - Bundle plugin = `plugin.json` with only `dependencies`. Cross-marketplace deps need `allowCrossMarketplaceDependenciesOn` in our `marketplace.json`.
-- Marketplace name `agent-skills` reserved → use `gautier-skills`.
+- Marketplace name `agent-skills` reserved → use `gautier-engineering`.
 
 ## Phase 0: cleanup ✅
 - [x] mermaid-diagrams real dir → `~/.agents/skills`; `~/.codex/skills/mermaid-diagrams` symlinks to it
@@ -15,18 +15,18 @@ Facts (docs, 2026-11-12):
 Manual test: Claude Code + Codex list mermaid-diagrams; removed skills gone.
 
 ## Phase 1: repo + own packs
-- [x] `.claude-plugin/marketplace.json` (name `gautier-skills`, owner Gvanns)
+- [x] `.claude-plugin/marketplace.json` (name `gautier-engineering`, owner Gvanns)
 - [x] Pack `design`: architecture-workbench, engineering-design, gautier-design-slice, gautier-high-level-design, gautier-implement-slice
 - [x] Pack `react`: react-best-practices
 - [x] Pack `mermaid`: mermaid-diagrams
 - [x] Copy (not move) skills in; originals stay until Phase 3
 - [x] `claude plugin validate .` (marketplace + 3 packs pass)
 - [x] README + LICENSE (MIT)
-- [x] Push to `gvannest/gautier-skills` (public; gh login is `gvannest`; commits use noreply email)
+- [x] Push to `gvannest/gautier-engineering` (public; gh login is `gvannest`; commits use noreply email)
 - [x] Install test (2026-11-12): marketplace add + `install --scope project` for design + mermaid in scratch project → enabled there (design lists 5 skills), disabled from other folders. Uninstalled after.
 - Note: `install --scope project` writes only `enabledPlugins`; Phase 3 must add `extraKnownMarketplaces` by hand so other machines find the marketplace.
 
-Manual test: `claude plugin marketplace add ~/gautier-skills`; `claude plugin install design@gautier-skills`; skills listed with `design:` prefix.
+Manual test: `claude plugin marketplace add ~/gautier-engineering`; `claude plugin install design@gautier-engineering`; skills listed with `design:` prefix.
 
 ## Phase 2: upstream bundles ✅
 - [x] `pocock` → dep `mattpocock-skills@claude-plugins-official` (27 skills)
@@ -41,11 +41,11 @@ Manual test: `claude plugin marketplace add ~/gautier-skills`; `claude plugin in
 - [x] Install test (2026-11-12, scratch project): all 7 packs + deps enabled; vercel 4 skills, playwright-cli 1, pocock 27, go 3, callstack building 5. Uninstalled after.
 - [x] Local Pocock copies not in his plugin (git-guardrails-claude-code, loop-me, setup-pre-commit, setup-ts-deep-modules, writing-beats, writing-fragments, writing-shape): unused → trashed
 
-Manual test: install `pocock@gautier-skills` → `claude plugin list` shows `mattpocock-skills@claude-plugins-official`; one git-subdir pack installs and its skill loads.
+Manual test: install `pocock@gautier-engineering` → `claude plugin list` shows `mattpocock-skills@claude-plugins-official`; one git-subdir pack installs and its skill loads.
 
 ## Phase 3: per-project local config ✅
 - [x] Snippet in README (marketplace + enabled packs + extra marketplaces table)
-- [x] How: `claude plugin marketplace add <repo> --scope <s>` per marketplace, then `claude plugin install <pack>@gautier-skills --scope <s>`. `local` scope writes gitignored `.claude/settings.local.json`
+- [x] How: `claude plugin marketplace add <repo> --scope <s>` per marketplace, then `claude plugin install <pack>@gautier-engineering --scope <s>`. `local` scope writes gitignored `.claude/settings.local.json`
 - [x] React Native project, local: callstack, vercel, react, design, mermaid, pocock, playwright
 - [x] Go project, local: go, design, mermaid, pocock, security
 - [x] Notes repo, committed `.claude/settings.json`: pocock, mermaid
@@ -54,7 +54,7 @@ Manual test: install `pocock@gautier-skills` → `claude plugin list` shows `mat
 - [x] Added later: `impeccable` bundle (dep `impeccable@impeccable`, marketplace pbakaus/impeccable) → React Native project; `github` bundle (dep `github@claude-plugins-official`) → all three projects
 - [x] Added later: `postgres` pack → Go project; cloud profile `postgres` (needs `mcp.tigerdata.com` allowed). First a bundle of all 11 pg-aiguide skills (~3.4k tok); now `git-subdir` of the whole `skills/` folder with entry `skills: ["./postgres"]` so only the router loads, + the docs MCP declared in the entry (~240–370 tok). The router's `references/` are symlinks to the sibling skill folders, so fetching only `skills/postgres` left them broken (fixed). The router holds 9 of the 10 topic skills as references; missing only `timescaledb-hyperfunctions` → add a `postgres-timescale` pack (depends on `postgres`) when TimescaleDB lands
 - [x] Added later: `context7` pack, own `.mcp.json` pointing at the anonymous `https://mcp.context7.com/mcp` (the official plugin's `?client=claude-code-plugin` URL returns 401 and needs OAuth, which every fresh cloud session would re-ask). Enabled in all three projects; added to every core cloud profile (needs `mcp.context7.com` allowed)
-- [x] Removed later (2026-11-14): `go` pack (beautiful-go too prescriptive on architecture). `go` cloud profile kept, without it. Go project: drop `go@gautier-skills` + `beautiful-go` marketplace from its settings
+- [x] Removed later (2026-11-14): `go` pack (beautiful-go too prescriptive on architecture). `go` cloud profile kept, without it. Go project: drop `go@gautier-engineering` + `beautiful-go` marketplace from its settings
 - Not done: other repos → add when next used
 - Codex has lost the trashed skills until Phase 4
 
@@ -62,10 +62,10 @@ Manual test: React project lists only react/vercel packs; Go project only go pac
 
 ## Phase 4: Codex ✅
 - [x] Codex (0.167) reads `.claude-plugin/marketplace.json` directly (Matt's repo has only that). No extra manifest needed
-- [x] `codex plugin marketplace add gvannest/gautier-skills` → all packs listed
+- [x] `codex plugin marketplace add gvannest/gautier-engineering` → all packs listed
 - [x] Codex ignores `dependencies` → bundles install empty. In Codex, install upstream plugins directly instead of bundles
 - [x] Codex plugins are global (no per-project scope)
-- [x] Installed in Codex: design, react, mermaid, vercel (@gautier-skills); mattpocock-skills@claude-plugins-official; openai-security-best-practices + openai-security-ownership-map @skills-curated (marketplace added)
+- [x] Installed in Codex: design, react, mermaid, vercel (@gautier-engineering); mattpocock-skills@claude-plugins-official; openai-security-best-practices + openai-security-ownership-map @skills-curated (marketplace added)
 - [x] Dead `~/.codex/skills` symlinks removed (Phase 3); Codex-only skill folders untouched
 - Caveat: vercel cache holds all 9 upstream skills; Codex may load all 9, not just the 4 listed. Not verified in a Codex session
 
@@ -73,7 +73,7 @@ Manual test: open Codex, ask for mermaid diagram / React review → skill used.
 
 ## Phase 5: cloud setup script (experiment)
 - Design change: setup script runs once per *environment* and is cached ~7 days, not per repo. So no `.claude/skill-packs` file; instead one cloud environment per profile (React Native / Go / Notes), chosen when starting a session
-- [x] `cloud/setup.sh`: reads `PACKS` + `EXTRA_MARKETPLACES`, `claude plugin marketplace add` (HTTPS URLs) + `install --scope user`, best effort, always exit 0, log at `~/.claude/gautier-skills-setup.log`
+- [x] `cloud/setup.sh`: reads `PACKS` + `EXTRA_MARKETPLACES`, `claude plugin marketplace add` (HTTPS URLs) + `install --scope user`, best effort, always exit 0, log at `~/.claude/gautier-engineering-setup.log`
 - [x] `cloud/README.md`: paste-in script + profile table
 - [x] Local simulation with throwaway HOME: marketplaces added, packs + deps installed at user scope; missing `claude` CLI → exits 0 with log line
 - [x] Cloud test 1 (Notes env): `claude` on PATH during setup, GitHub clone OK, user-scope plugin loads (mermaid ✔). pocock failed: fresh VM doesn't know `claude-plugins-official` → setup.sh now always adds it (re-simulated OK)

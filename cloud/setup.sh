@@ -1,19 +1,19 @@
 #!/bin/bash
-# Installs gautier-skills packs at user scope inside a Claude Code cloud VM.
+# Installs gautier-engineering packs at user scope inside a Claude Code cloud VM.
 # A cloud environment's setup script sets PROFILE, then runs this file.
 # See cloud/README.md.
 #
 #   PROFILE=notes         loads cloud/profiles/notes.env, which sets:
-#     PACKS                 packs from gautier-skills
+#     PACKS                 packs from gautier-engineering
 #     EXTRA_MARKETPLACES    GitHub repos of marketplaces some bundles need
 #   PROFILE="notes design" loads several profiles and installs all their packs
 #
 # PACKS and EXTRA_MARKETPLACES can also be set directly, alone or on top of
 # PROFILE.
 # Never fails the session: every step is best effort, and the log is kept at
-# ~/.claude/gautier-skills-setup.log.
+# ~/.claude/gautier-engineering-setup.log.
 
-LOG="$HOME/.claude/gautier-skills-setup.log"
+LOG="$HOME/.claude/gautier-engineering-setup.log"
 mkdir -p "$HOME/.claude"
 exec >>"$LOG" 2>&1
 
@@ -44,11 +44,11 @@ fi
 # HTTPS URLs, not owner/repo shorthand: the VM has no SSH key for GitHub.
 # A fresh VM doesn't know Anthropic's official marketplace, which several
 # bundles (pocock, railway, playwright, github) depend on, so add it too.
-for m in anthropics/claude-plugins-official gvannest/gautier-skills $EXTRA_MARKETPLACES; do
+for m in anthropics/claude-plugins-official gvannest/gautier-engineering $EXTRA_MARKETPLACES; do
   "$CLAUDE" plugin marketplace add "https://github.com/$m.git" || true
 done
 for p in $PACKS; do
-  "$CLAUDE" plugin install "$p@gautier-skills" --scope user || true
+  "$CLAUDE" plugin install "$p@gautier-engineering" --scope user || true
 done
 
 "$CLAUDE" plugin list || true

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Installs gautier-skills packs into non-Claude agent harnesses: Codex,
+# Installs gautier-engineering packs into non-Claude agent harnesses: Codex,
 # OpenCode, Pi, Cursor, Gemini CLI, Delta, Freehand (and any agent the two tools
 # below know).
 # Claude Code keeps using the plugin marketplace; this is the path for the rest.
@@ -28,14 +28,14 @@
 # place, and run this again if it moves.
 #
 # Environment:
-#   GAUTIER_SKILLS_SOURCE  where own packs come from (default gvannest/gautier-skills;
+#   GAUTIER_ENGINEERING_SOURCE  where own packs come from (default gvannest/gautier-engineering;
 #                          set to a local checkout path to test unpushed changes)
 #   SKILLS_CLI, ADD_MCP_CLI  npx package specs (default skills@latest, add-mcp@latest)
 
 set -u
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-OWN="${GAUTIER_SKILLS_SOURCE:-gvannest/gautier-skills}"
+OWN="${GAUTIER_ENGINEERING_SOURCE:-gvannest/gautier-engineering}"
 SKILLS_CLI="${SKILLS_CLI:-skills@latest}"
 ADD_MCP_CLI="${ADD_MCP_CLI:-add-mcp@latest}"
 AGENTS="codex opencode pi cursor gemini-cli delta freehand"
