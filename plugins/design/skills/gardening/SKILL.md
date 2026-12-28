@@ -32,6 +32,7 @@ We will refine this skill as we use it
 - Feature flags ?
 - No secrets or PII can leak in logs, or clear in the database, or any other outputs ?
 - Use BigDecimal wherever there are calculations
+- Frontend: all design system items are correctly tested
 
 ### Select one module / file and dig into it (sampling):
 - Low coupling and high cohesion (What changes together must be together)
@@ -57,6 +58,8 @@ We will refine this skill as we use it
 - Check data store, tables, columns, coupling at the database level
 - Critical data and secrets (PII, APi keys...) => no leak in logs or everywhere ? How do you make sure ? How do you deal with them ?
 - Remove useless, flaky, no added-value tests. Make ci run faster. Optimize ci
+- Frontend : use design tokens and components only from the design system (static check)
+- Frontend : no React useEffect + use of React 19 compiler
 
 For all of these points :
 - go with one or several agentic review (claude, codex, neon...)
