@@ -5,7 +5,8 @@ description: Use when explaining how something works, or when the user asks to c
 
 # Diagrams
 
-- In a chat reply: draw an SVG. Use Mermaid only when the app cannot show one.
+- In a chat reply: SVG if the app shows it, else Mermaid if the app renders it,
+  else plain text.
 - In a Markdown file: always write a `mermaid` block, never an SVG.
 
 Use another format only if the user asks for it.
@@ -33,14 +34,38 @@ If none fits, read [the selection catalog](references/diagram-selection.md).
 
 ## Show it in the chat
 
-Use the first row that applies:
+Pick the format from what you know of the app: your system instructions and
+your tools. Use the first row that applies:
 
-| Where you are | How to show the SVG |
+| Where you are | How to show the diagram |
 |---|---|
-| A tool or skill draws visuals in the chat (`show_widget`, `visualize`) | Use it, with the SVG as content |
-| Delta | Save the file, then `![description](/absolute/path.svg)` |
-| Freehand | Save the file, run `sips -s format png x.svg --out x.png`, then `![description](/absolute/path.png)` |
-| Anywhere else, or the SVG failed | Fenced `mermaid` block instead |
+| A tool or skill draws visuals in the chat (`show_widget`, `visualize`) | SVG: use the tool, with the SVG as content |
+| Delta | SVG: save the file, then `![description](/absolute/path.svg)` |
+| Freehand | SVG: save the file, run `sips -s format png x.svg --out x.png`, then `![description](/absolute/path.png)` |
+| A graphical app that you know renders Mermaid | Fenced `mermaid` block |
+| A terminal (your instructions say so, or `CLAUDE_CODE_ENTRYPOINT` is `cli`), or you are not sure | Plain text, see below |
+
+If the SVG fails, go down to the next row that applies. Never show Mermaid code
+in a terminal: it stays code. Plain text is readable everywhere, so it is the
+safe choice when in doubt.
+
+### Plain text
+
+1. Write the diagram in Mermaid to a `.mmd` file and run
+   `node <this skill's folder>/scripts/text.mjs /absolute/path.mmd`.
+2. Copy its output into your reply, in a fenced block opened with `text` and the
+   diagram type: ` ```text sequence `. The user does not see tool output.
+3. If it exits with an error, fix what it reports: shorten labels, put a lost
+   label back by hand, or draw the whole diagram by hand in the same style with
+   box characters (always for ER and Gantt). Draw a state diagram as a
+   flowchart, one box per state, but keep `text state` on the fence.
+
+Stay under 90 columns. There is no color, so no legend.
+
+In a Rex terminal (`REX_BLOCK` is set), when the diagram is too wide or dense
+for text or the user asks for an image, run
+`python3 <this skill's folder>/scripts/show.py /absolute/path.svg` (also takes
+`.mmd` and `.png`): it opens the image in a pane beside the chat.
 
 Save files in the session's scratch folder, else in `/tmp`, never in the
 project. Start every file name with the diagram type, `visualize` files too:
