@@ -6,5 +6,5 @@
   truly cannot carry the point.
 - Invoke the `diagrams` skill to choose the diagram that best conveys
   the meaning or explanation.
-- Follow the skill's choice of format (SVG first in the chat) and its colors, even
-  where the app's default is Mermaid or no colors.
+- Follow the skill's rules on content and colors, and show the diagram the way
+  the app you run in supports.
