@@ -24,8 +24,8 @@
 # In a project, both read the skills other agents install in .agents/skills.
 #
 # With -g it also links global/AGENTS.md as the personal instructions of Claude
-# Code, Codex, Delta, Freehand and Antigravity. Links point into this checkout: keep it in
-# place, and run this again if it moves.
+# Code, Codex, Pi, Delta, Freehand and Antigravity. Links point into this
+# checkout: keep it in place, and run this again if it moves.
 #
 # Environment:
 #   GAUTIER_ENGINEERING_SOURCE  where own packs come from (default gvannest/gautier-engineering;
@@ -90,7 +90,7 @@ link_instructions() {
   local target
   for target in "$HOME/.claude/CLAUDE.md" "${CODEX_HOME:-$HOME/.codex}/AGENTS.md" \
                 "$HOME/.config/delta/AGENTS.md" "${FREEHAND_HOME:-$HOME/.freehand}/AGENTS.md" \
-                "$HOME/.gemini/AGENTS.md"; do
+                "$HOME/.gemini/AGENTS.md" "${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/AGENTS.md"; do
     link "$ROOT/global/AGENTS.md" "$target"
   done
 }

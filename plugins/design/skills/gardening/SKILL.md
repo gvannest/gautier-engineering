@@ -35,6 +35,7 @@ We will refine this skill as we use it
 - Frontend: all design system items are correctly tested
 
 ### Select one module / file and dig into it (sampling):
+- Clean feature flags. Remove the ones now useless
 - Low coupling and high cohesion (What changes together must be together)
 - Deep modules and shallow API => module only exercised via its public api (even by test)
 - Functional core if domain complexity
