@@ -39,11 +39,12 @@ your tools. Use the first row that applies:
 
 | Where you are | How to show the diagram |
 |---|---|
+| Delta, even started from a terminal | SVG: save the file, then `![description](/absolute/path.svg)` |
+| Freehand, even started from a terminal (`freehand -p`) | SVG: save the file, run `sips -s format png x.svg --out x.png`, then `![description](/absolute/path.png)` |
+| Any other app in a terminal: your instructions say so, or `TERM_PROGRAM` or `REX_BLOCK` is set (check with `echo "$TERM_PROGRAM $REX_BLOCK"`) | Plain text, see below, **even if a drawing tool or skill such as `visualize` is available**: its result cannot show there |
 | A tool or skill draws visuals in the chat (`show_widget`, `visualize`) | SVG: use the tool, with the SVG as content |
-| Delta | SVG: save the file, then `![description](/absolute/path.svg)` |
-| Freehand | SVG: save the file, run `sips -s format png x.svg --out x.png`, then `![description](/absolute/path.png)` |
 | A graphical app that you know renders Mermaid | Fenced `mermaid` block |
-| A terminal (your instructions say so, or `CLAUDE_CODE_ENTRYPOINT` is `cli`), or you are not sure | Plain text, see below |
+| You are not sure | Plain text |
 
 If the SVG fails, go down to the next row that applies. Never show Mermaid code
 in a terminal: it stays code. Plain text is readable everywhere, so it is the

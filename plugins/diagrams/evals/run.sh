@@ -18,6 +18,15 @@ ask() {
   esac
 }
 
+# Freehand shows images. Claude and Codex run in a terminal here, where only
+# plain text is readable.
+wrong_format() {
+  case "$HARNESS" in
+    freehand) grep -qE '^ *```(mermaid|text (sequence|state|flowchart|er|gantt|timeline|swimlanes))' "$1" ;;
+    *) grep -qE '^ *```mermaid|visualize\{|!\[[^]]*\]\(|\]\(/[^)]*\.(svg|png|html)\)' "$1" ;;
+  esac
+}
+
 has_table() { grep -qE '^ *\|[ :|-]*---' "$1"; }
 
 # The first diagram's type, else "table", else "none". The skill names image
@@ -42,6 +51,9 @@ kind() {
 case "$HARNESS" in freehand|codex|claude) ;; *) sed -n '2,7p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;; esac
 
 mkdir "$OUT/work" && cd "$OUT/work" || exit 1
+# Started from an agent, the harness must not inherit that agent's identity.
+unset CLAUDECODE CLAUDE_CODE_ENTRYPOINT
+
 n=0
 while IFS= read -r line; do
   n=$((n + 1))
@@ -54,6 +66,7 @@ while IFS= read -r line; do
   n=$((n + 1)); want="${line%% | *}"; got="$(kind "$OUT/$n.md")"
   # A comparison may add a diagram, as long as it has its table.
   [ "$want" = table ] && has_table "$OUT/$n.md" && got=table
+  wrong_format "$OUT/$n.md" && got="wrong format"
   [ -s "$OUT/$n.md" ] || got="no reply"
   if [ "$got" = "$want" ]; then mark=PASS; else mark=FAIL; failed=$((failed + 1)); fi
   printf '%s  want %-9s got %-9s %s\n' "$mark" "$want" "$got" "$(echo "${line#* | }" | cut -c1-70)"
