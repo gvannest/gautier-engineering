@@ -23,7 +23,8 @@ ask() {
 wrong_format() {
   case "$HARNESS" in
     freehand) grep -qE '^ *```(mermaid|text (sequence|state|flowchart|er|gantt|timeline|swimlanes))' "$1" ;;
-    *) grep -qE '^ *```mermaid|visualize\{|!\[[^]]*\]\(|\]\(/[^)]*\.(svg|png|html)\)' "$1" ;;
+    # Codex puts invisible characters between "visualize" and "{".
+    *) LC_ALL=C grep -qE '^ *```mermaid|visualize[^ -~]*\{"path"|!\[[^]]*\]\(|\]\(/[^)]*\.(svg|png|html)\)' "$1" ;;
   esac
 }
 

@@ -41,6 +41,7 @@ your tools. Use the first row that applies:
 |---|---|
 | Delta, even started from a terminal | SVG: save the file, then `![description](/absolute/path.svg)` |
 | Freehand, even started from a terminal (`freehand -p`) | SVG: save the file, run `sips -s format png x.svg --out x.png`, then `![description](/absolute/path.png)` |
+| Codex desktop app (your instructions have a "Codex desktop context") | SVG through the `visualize` **skill**, which is not in the tool list: read its `SKILL.md`, put the SVG in its HTML fragment and reference the file the way it says. Never `![…](….svg)` here |
 | Any other app in a terminal: your instructions say so, or `TERM_PROGRAM` or `REX_BLOCK` is set (check with `echo "$TERM_PROGRAM $REX_BLOCK"`) | Plain text, see below, **even if a drawing tool or skill such as `visualize` is available**: its result cannot show there |
 | A tool or skill draws visuals in the chat (`show_widget`, `visualize`) | SVG: use the tool, with the SVG as content |
 | A graphical app that you know renders Mermaid | Fenced `mermaid` block |
@@ -55,7 +56,8 @@ safe choice when in doubt.
 1. Write the diagram in Mermaid to a `.mmd` file and run
    `node <this skill's folder>/scripts/text.mjs /absolute/path.mmd`.
 2. Copy its output into your reply, in a fenced block opened with `text` and the
-   diagram type: ` ```text sequence `. The user does not see tool output.
+   diagram type, also when you draw by hand: ` ```text sequence `,
+   ` ```text er `. The user does not see tool output.
 3. If it exits with an error, fix what it reports: shorten labels, put a lost
    label back by hand, or draw the whole diagram by hand in the same style with
    box characters (always for ER and Gantt). Draw a state diagram as a
