@@ -13,8 +13,9 @@ Own skills:
 | `diagrams` | diagrams |
 
 After changing `diagrams`, run
-`plugins/diagrams/evals/run.sh <freehand|codex|claude>` to check that each kind of
-question still gets the right diagram. Add a case in `cases.txt` when one goes wrong.
+`plugins/diagrams/evals/run.sh <freehand|codex|claude>` and read the report it writes:
+each reply should show the expected kind of diagram. Add a case in `cases.txt` when one
+goes wrong.
 
 Third-party skills, always fetched from their authors (nothing is copied here):
 
