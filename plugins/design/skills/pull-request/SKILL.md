@@ -13,6 +13,7 @@ When you create a pull request, make sure that the description follows the follo
   - What : What is the PR about ? What is the issue it is supposed to resolve ?
   - How: how does it solve the issue ? With one or more diagrams
   - Evidence that the issue / feature is implemented and working as epxected
+  - Observability: which signals show the change working or failing in production, with a sample of what is emitted. If none were needed, say why in one line.
   - show visually - screenshots if ui, or other kind of visualizations depending on the task - the behavior before and after the code changes.
   - Merge danger : will the pr be hard to reverse ? why ?
   - Acceptance criteria from the original issue + proof for each acceptance criteria that it is filled.

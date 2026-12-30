@@ -7,7 +7,7 @@ disable-model-invocation: true
 # Gautier implement feature
 
 - Follow the `engineering-design` skill's principles.
-- Split the work into tasks. Each task gets its own tests, and one commit once the tests, lint and typecheck pass.
+- Split the work into tasks. Each task gets its own tests and the production signals (logs, metrics, traces) that show it working or failing, with a check that they are emitted. If a task needs no new signal, say why in the report. Make one commit per task once the tests, lint and typecheck pass.
 - Use your best judgment for decisions; don't stop to ask. Before each significant decision, name the most specific field of expertise it belongs to, recall the established best practices an expert in that field would apply, then decide. Note each one for the report.
 - If the task involves UI work, test it once done by opening and maniuplating the UI, and record the screen to prove the feature is working as expected.
 
@@ -15,7 +15,7 @@ disable-model-invocation: true
 
 End with a concise report:
 
-1. **Implemented:** what was built, per commit.
+1. **Implemented:** what was built, per commit, with its tests and production signals.
 2. **Decisions:** significant choices you made alone, the field and best practice behind each, and why.
 3. **Architecture:** a Mermaid diagram of what was added or changed.
 4. **Friction:** problems hit, what slowed you down, what you wish you had known to work faster and use fewer tokens.

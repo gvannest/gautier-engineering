@@ -104,11 +104,13 @@ Require meaningful assertions, deterministic fixtures and tests of behavior rath
 
 ## 9. Plan observability
 
-How will we know the feature works in production, not merely that it hasn't crashed? Start with existing conventions, dashboards and alerts.
+How will we know the feature works in production, not merely that it hasn't crashed? Observability is part of the work, like testing: every feature, refactoring or technical task ships with the signals that show it working or failing. Never leave them for a later hardening pass. If a change needs no new signal, say why. Start with existing conventions, dashboards and alerts.
 
 - Emit one structured summary event per unit of work with safe identifiers, outcome, duration and relevant counts. Trace across boundaries. Add metrics for signals such as saturation and error rates where needed.
 - Watch technical health and business correctness separately: a job can finish successfully while importing too little data. Include usage signals that show whether the feature helps.
 - For actionable failures, decide who receives the alert, how to investigate and how to recover. Verify the signal and recovery path before relying on them.
+- Test signals like any other behavior: trigger the success and the failure, then assert what is emitted and that it leaks no sensitive data.
+- Keep it proportional: instrument this slice's outcomes and consequential failures. Shared dashboards or a telemetry platform can wait for a proven need; the slice's own signals cannot.
 
 ## 10. Decide what to encode and protect
 
@@ -122,8 +124,8 @@ Candidates include critical acceptance tests and fixtures, invariants, approved 
 
 ## 11. Build, merge and release
 
-1. **Decompose.** The orchestrator proposes the thinnest useful slice first, assigns each retained risk and acceptance case to a slice, and maps dependencies when useful. Use one agent for straightforward work; parallelize independent slices with stable interfaces. Adapt the plan as implementation teaches us.
-2. **Implement and verify.** Agents build, test, review and integrate. Escalate repeated failures to the orchestrator or a specialist before interrupting a person. Ask for human judgment on consequential ambiguity, changed contracts or unresolved blockers.
+1. **Decompose.** The orchestrator proposes the thinnest useful slice first, assigns each retained risk, acceptance case and production signal to a slice, and maps dependencies when useful. Use one agent for straightforward work; parallelize independent slices with stable interfaces. Adapt the plan as implementation teaches us.
+2. **Implement and verify.** Agents build, instrument, test, review and integrate. A slice is not done until its signals are emitted and checked. Escalate repeated failures to the orchestrator or a specialist before interrupting a person. Ask for human judgment on consequential ambiguity, changed contracts or unresolved blockers.
 3. **Merge.** Require passing CI, applicable approvals and independent review proportional to risk. Use a server-side flag, off by default, when it provides meaningful isolation. Check disabled behavior. A flag cannot undo a migration, disclosure or completed write.
 4. **Release.** Confirm all required cases pass, security review is complete where needed, and monitoring and recovery work. Separate deployment from exposure. Use an authorized production check and a pilot client where appropriate. Expand on evidence, stop on adverse signals and remove temporary flags after rollout.
 

@@ -55,4 +55,5 @@ End each design discussion with one consolidated checklist in the chat, carrying
       Cover the minimal result and failure behavior of each command-return exception through its public contract.
 - [ ] Relevant boundary cases, invalid inputs, and failure scenarios.
 - [ ] Applicable data-integrity, idempotency, reconciliation, and tenant-isolation guarantees.
+- [ ] Production signals that show success, failure and business correctness, and how each is tested. If none are needed, why.
 - [ ] Existing proof reused, remaining gaps, and the least costly tests that establish each guarantee.
