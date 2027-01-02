@@ -8,7 +8,7 @@
     {
       "name": "design",
       "source": "./plugins/design",
-      "description": "Technical design: slicing a project into features and vertical slices, each slice specified thoroughly for one agent, with verification first, engineering design, feature implementation, codebase gardening, auditing agent-facing prose, pull request descriptions."
+      "description": "Feature design with linked specifications and independent verification, engineering design, implementation, gardening, agent-facing prose audits and pull requests."
     },
     {
       "name": "react",
